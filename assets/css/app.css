@@ -60,6 +60,12 @@ a:hover {
   color: red;
 }
 
+.btn-play,
+.btn-play-big,
+.card-play {
+  font-variant-emoji: text;
+}
+
 /* layout con css grid */
 
 .app {
