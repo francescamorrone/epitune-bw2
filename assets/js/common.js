@@ -10,6 +10,8 @@ const STORAGE_KEY_FAVOURITES = "epitunes_favourites";
 const STORAGE_KEY_LAST_SEARCH = "epitunes_last_search";
 const MAX_HISTORY = 12;
 
+const ICON_PLAY = "▶\uFE0E";
+
 /* 2. Helpers */
 
 //gestisce gli errori HTTP e rete (le richieste che facciamo api)
@@ -174,7 +176,7 @@ class Player {
     btnToggle.classList.add("btn-play");
     btnToggle.id = "btn-toggle";
     btnToggle.setAttribute("aria-label", "Play/Pausa");
-    btnToggle.textContent = "▶";
+    btnToggle.textContent = ICON_PLAY;
 
     const btnNext = document.createElement("button");
     btnNext.classList.add("btn-ctrl");
@@ -527,7 +529,7 @@ class Player {
 
         // Repeat Off
         this.isPlaying = false;
-        if (this.btnToggle) this.btnToggle.textContent = "▶";
+        if (this.btnToggle) this.btnToggle.textContent = ICON_PLAY;
         if (this.progressFill) this.progressFill.style.width = "0%";
         if (this.timeCurrent) this.timeCurrent.textContent = "0:00";
         this._updateTrackRows();
@@ -594,7 +596,7 @@ class Player {
     } else {
       this.audio.pause();
       this.isPlaying = false;
-      if (this.btnToggle) this.btnToggle.textContent = "▶";
+      if (this.btnToggle) this.btnToggle.textContent = ICON_PLAY;
     }
 
     this._updateTrackRows();
@@ -723,7 +725,7 @@ const createTrackCard = (track, tracks = null, index = 0) => {
   const cardPlay = document.createElement("button");
   cardPlay.type = "button";
   cardPlay.classList.add("card-play");
-  cardPlay.textContent = "▶";
+  cardPlay.textContent = ICON_PLAY;
   cardPlay.addEventListener("click", (e) => {
     e.stopPropagation();
     if (window.player) {
