@@ -50,7 +50,10 @@ const renderAlbumHero = (album, tracks) => {
 
   const playButton = document.createElement("button");
   playButton.classList.add("btn-play-big");
-  playButton.textContent = "▶";
+  const iconPlayBig = document.createElement("i");
+  iconPlayBig.classList.add("material-icons");
+  iconPlayBig.textContent = "play_arrow";
+  playButton.appendChild(iconPlayBig);
 
   playButton.addEventListener("click", () => {
     if (tracks.length > 0) {
@@ -85,7 +88,10 @@ const rendertracklist = (tracks) => {
 
     const fav = document.createElement("button");
     fav.classList.add("track-fav");
-    fav.textContent = "♡";
+    const iconFav = document.createElement("i");
+    iconFav.classList.add("material-icons");
+    iconFav.textContent = "favorite";
+    fav.appendChild(iconFav);
     fav.classList.toggle("is-fav", isFavourite(track.id));
     fav.addEventListener("click", (e) => {
       e.stopPropagation();

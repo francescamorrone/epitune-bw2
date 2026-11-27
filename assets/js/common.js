@@ -10,8 +10,6 @@ const STORAGE_KEY_FAVOURITES = "epitunes_favourites";
 const STORAGE_KEY_LAST_SEARCH = "epitunes_last_search";
 const MAX_HISTORY = 12;
 
-const ICON_PLAY = "▶\uFE0E";
-
 /* 2. Helpers */
 
 //gestisce gli errori HTTP e rete (le richieste che facciamo api)
@@ -107,6 +105,8 @@ class Player {
     this.title = null;
     this.artist = null;
     this.btnToggle = null;
+    this.iconToggle = null;
+    this.iconVolume = null;
     this.timeCurrent = null;
     this.timeTotal = null;
     this.progressBar = null;
@@ -164,31 +164,46 @@ class Player {
     btnShuffle.classList.add("btn-ctrl");
     btnShuffle.id = "btn-shuffle";
     btnShuffle.setAttribute("aria-label", "Shuffle");
-    btnShuffle.textContent = "⇄";
+    const iconShuffle = document.createElement("i");
+    iconShuffle.classList.add("material-icons");
+    iconShuffle.textContent = "shuffle";
+    btnShuffle.appendChild(iconShuffle);
 
     const btnPrev = document.createElement("button");
     btnPrev.classList.add("btn-ctrl");
     btnPrev.id = "btn-prev";
     btnPrev.setAttribute("aria-label", "Precedente");
-    btnPrev.textContent = "⏮";
+    const iconPrev = document.createElement("i");
+    iconPrev.classList.add("material-icons");
+    iconPrev.textContent = "skip_previous";
+    btnPrev.appendChild(iconPrev);
 
     const btnToggle = document.createElement("button");
     btnToggle.classList.add("btn-play");
     btnToggle.id = "btn-toggle";
     btnToggle.setAttribute("aria-label", "Play/Pausa");
-    btnToggle.textContent = ICON_PLAY;
+    const iconToggle = document.createElement("i");
+    iconToggle.classList.add("material-icons");
+    iconToggle.textContent = "play_arrow";
+    btnToggle.appendChild(iconToggle);
 
     const btnNext = document.createElement("button");
     btnNext.classList.add("btn-ctrl");
     btnNext.id = "btn-next";
     btnNext.setAttribute("aria-label", "Successivo");
-    btnNext.textContent = "⏭";
+    const iconNext = document.createElement("i");
+    iconNext.classList.add("material-icons");
+    iconNext.textContent = "skip_next";
+    btnNext.appendChild(iconNext);
 
     const btnRepeat = document.createElement("button");
     btnRepeat.classList.add("btn-ctrl");
     btnRepeat.id = "btn-repeat";
     btnRepeat.setAttribute("aria-label", "Ripeti");
-    btnRepeat.textContent = "↻";
+    const iconRepeat = document.createElement("i");
+    iconRepeat.classList.add("material-icons");
+    iconRepeat.textContent = "repeat";
+    btnRepeat.appendChild(iconRepeat);
 
     playerControls.append(btnShuffle, btnPrev, btnToggle, btnNext, btnRepeat);
 
@@ -223,7 +238,10 @@ class Player {
     const volumeIcon = document.createElement("button");
     volumeIcon.classList.add("btn-ctrl");
     volumeIcon.id = "volume-icon";
-    volumeIcon.textContent = "🔊";
+    const iconVolume = document.createElement("i");
+    iconVolume.classList.add("material-icons");
+    iconVolume.textContent = "volume_up";
+    volumeIcon.appendChild(iconVolume);
 
     const volumeBar = document.createElement("div");
     volumeBar.classList.add("volume-bar");
@@ -250,6 +268,9 @@ class Player {
     this.volumeBar = document.querySelector("#volume-bar");
     this.volumeFill = document.querySelector("#volume-fill");
     this.volumeIcon = document.querySelector("#volume-icon");
+
+    this.iconToggle = iconToggle;
+    this.iconVolume = iconVolume;
 
     this.previousVolume = 0.4; // memorizza l'audio da ripristinare
     this.setVolume(0.4);
@@ -410,7 +431,8 @@ class Player {
 
     if (btnRepeat) {
       btnRepeat.classList.toggle("active", this.repeatMode !== "off");
-      btnRepeat.classList.toggle("repeat-one", this.repeatMode === "one");
+      btnRepeat.querySelector("i").textContent =
+        this.repeatMode === "one" ? "repeat_one" : "repeat";
     }
 
     console.log("Modalità Repeat:", this.repeatMode);
@@ -529,7 +551,7 @@ class Player {
 
         // Repeat Off
         this.isPlaying = false;
-        if (this.btnToggle) this.btnToggle.textContent = ICON_PLAY;
+        if (this.iconToggle) this.iconToggle.textContent = "play_arrow";
         if (this.progressFill) this.progressFill.style.width = "0%";
         if (this.timeCurrent) this.timeCurrent.textContent = "0:00";
         this._updateTrackRows();
@@ -570,8 +592,8 @@ class Player {
     if (this.timeTotal) {
       this.timeTotal.textContent = formatTime(track.durationMs || 30000);
     }
-    if (this.btnToggle) {
-      this.btnToggle.textContent = "⏸";
+    if (this.iconToggle) {
+      this.iconToggle.textContent = "pause";
     }
 
     // aggiorna la cronologia
@@ -592,11 +614,11 @@ class Player {
         console.error("Errore ripresa riproduzione:", err);
       });
       this.isPlaying = true;
-      if (this.btnToggle) this.btnToggle.textContent = "⏸";
+      if (this.iconToggle) this.iconToggle.textContent = "pause";
     } else {
       this.audio.pause();
       this.isPlaying = false;
-      if (this.btnToggle) this.btnToggle.textContent = ICON_PLAY;
+      if (this.iconToggle) this.iconToggle.textContent = "play_arrow";
     }
 
     this._updateTrackRows();
@@ -607,8 +629,8 @@ class Player {
     const clamped = Math.max(0, Math.min(1, v));
     if (this.audio) this.audio.volume = clamped;
     if (this.volumeFill) this.volumeFill.style.width = `${clamped * 100}%`;
-    if (this.volumeIcon) {
-      this.volumeIcon.textContent = clamped === 0 ? "🔇" : "🔊";
+    if (this.iconVolume) {
+      this.iconVolume.textContent = clamped === 0 ? "volume_off" : "volume_up";
     }
   }
 
@@ -725,7 +747,10 @@ const createTrackCard = (track, tracks = null, index = 0) => {
   const cardPlay = document.createElement("button");
   cardPlay.type = "button";
   cardPlay.classList.add("card-play");
-  cardPlay.textContent = ICON_PLAY;
+  const iconCardPlay = document.createElement("i");
+  iconCardPlay.classList.add("material-icons");
+  iconCardPlay.textContent = "play_arrow";
+  cardPlay.appendChild(iconCardPlay);
   cardPlay.addEventListener("click", (e) => {
     e.stopPropagation();
     if (window.player) {
@@ -742,7 +767,10 @@ const createTrackCard = (track, tracks = null, index = 0) => {
   const cardFav = document.createElement("button");
   cardFav.type = "button";
   cardFav.classList.add("card-fav");
-  cardFav.textContent = "♡";
+  const iconCardFav = document.createElement("i");
+  iconCardFav.classList.add("material-icons");
+  iconCardFav.textContent = "favorite";
+  cardFav.appendChild(iconCardFav);
   cardFav.classList.toggle("is-fav", isFavourite(track.id));
 
   cardFav.addEventListener("click", (e) => {

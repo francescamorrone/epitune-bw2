@@ -60,18 +60,11 @@ a:hover {
   color: red;
 }
 
-.btn-play,
-.btn-play-big,
-.card-play {
-  font-variant-emoji: text;
-}
-
 /* layout con css grid */
 
 .app {
-   height: 100dvh;
   display: grid;
-  grid-template-columns: 240px minmax(0, 1fr);
+  grid-template-columns: 240px 1fr;
   grid-template-rows: minmax(0, 1fr) auto;
   grid-template-areas:
     "sidebar main"
@@ -100,14 +93,20 @@ a:hover {
   grid-area: player;
   background: var(--bg-player);
   border-top: 1px solid var(--border);
+  min-height: 90px;
   padding: 12px 16px;
   display: grid;
   grid-template-columns: 1fr 2fr 1fr;
   align-items: center;
   gap: 16px;
+}
 
-  min-height: 90px;
-  padding-bottom: calc(12px + env(safe-area-inset-bottom));
+/* icone material */
+
+.material-icons {
+  font-size: inherit;
+  line-height: 1;
+  user-select: none;
 }
 
 /* animazioni */
@@ -413,7 +412,7 @@ a:hover {
   border-radius: 50%;
   background: var(--success);
   color: #000;
-  font-size: 20px;
+  font-size: 28px;
   box-shadow: var(--shadow);
   transform: translateY(8px);
   transition:
@@ -443,7 +442,7 @@ a:hover {
   border-radius: 50%;
   background: rgba(0, 0, 0, 0.5);
   color: #fff;
-  font-size: 16px;
+  font-size: 18px;
   transition:
     opacity var(--t-base),
     transform var(--t-fast) var(--ease),
@@ -545,7 +544,9 @@ a:hover {
   background: var(--success);
   color: #000;
   border: none;
-  font-size: 24px;
+  display: grid;
+  place-items: center;
+  font-size: 32px;
   transition:
     transform var(--t-base) var(--ease),
     background var(--t-base);
@@ -647,8 +648,11 @@ a:hover {
 .track-fav {
   background: transparent;
   border: none;
+  display: grid;
+  place-items: center;
+  padding: 0;
   color: var(--text-secondary);
-  font-size: 16px;
+  font-size: 20px;
   transition:
     transform var(--t-fast) var(--ease),
     color var(--t-fast);
@@ -743,8 +747,11 @@ a:hover {
 .btn-ctrl {
   background: transparent;
   border: none;
+  display: grid;
+  place-items: center;
+  padding: 0;
   color: var(--text-secondary);
-  font-size: 16px;
+  font-size: 22px;
   transition:
     color var(--t-fast),
     transform var(--t-fast) var(--ease);
@@ -766,7 +773,10 @@ a:hover {
   background: #fff;
   color: #000;
   border: none;
-  font-size: 14px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  font-size: 22px;
   transition:
     transform var(--t-fast) var(--ease),
     background var(--t-fast);
@@ -841,11 +851,6 @@ a:hover {
 
 .active {
   color: var(--success);
-}
-
-.repeat-one {
-  color: white;
-  font-weight: bold;
 }
 
 /* responsive*/
