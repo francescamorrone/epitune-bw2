@@ -853,6 +853,11 @@ a:hover {
   color: var(--success);
 }
 
+.repeat-one {
+  color: white;
+  font-weight: bold;
+}
+
 /* responsive*/
 
 @media (max-width: 800px) {

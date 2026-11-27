@@ -431,8 +431,7 @@ class Player {
 
     if (btnRepeat) {
       btnRepeat.classList.toggle("active", this.repeatMode !== "off");
-      btnRepeat.querySelector("i").textContent =
-        this.repeatMode === "one" ? "repeat_one" : "repeat";
+      btnRepeat.classList.toggle("repeat-one", this.repeatMode === "one");
     }
 
     console.log("Modalità Repeat:", this.repeatMode);
